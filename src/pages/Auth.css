@@ -1,0 +1,237 @@
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.auth-bg-orb-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(155, 135, 245, 0.5) 0%, transparent 70%);
+    top: -150px;
+    left: -150px;
+    animation: float 8s ease-in-out infinite;
+}
+
+.auth-bg-orb-2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(103, 232, 197, 0.4) 0%, transparent 70%);
+    bottom: -100px;
+    right: -100px;
+    animation: float 10s ease-in-out infinite reverse;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: var(--sp-xl) var(--sp-xl);
+    position: relative;
+    z-index: 1;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: var(--sp-xl);
+}
+
+.auth-logo {
+    width: 56px;
+    height: 56px;
+    background: var(--grad-primary);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    margin: 0 auto var(--sp-md);
+    box-shadow: 0 8px 28px rgba(155, 135, 245, 0.45);
+}
+
+.auth-title {
+    font-size: 1.7rem;
+    color: var(--clr-text-primary);
+    margin-bottom: 6px;
+}
+
+.auth-subtitle {
+    font-size: 0.9rem;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-md);
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-label {
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: var(--clr-text-secondary);
+    letter-spacing: 0.03em;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    color: var(--clr-text-muted);
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+.input-with-icon {
+    padding-left: 42px;
+}
+
+.input-eye {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    color: var(--clr-text-muted);
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    transition: color var(--transition-fast);
+}
+
+.input-eye:hover {
+    color: var(--clr-text-secondary);
+}
+
+.auth-submit {
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    margin-top: var(--sp-sm);
+    border-radius: var(--radius-md);
+}
+
+.auth-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: var(--sp-lg);
+    font-size: 0.88rem;
+    color: var(--clr-text-secondary);
+}
+
+.auth-link {
+    color: var(--clr-primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color var(--transition-fast);
+}
+
+.auth-link:hover {
+    color: #b9a8f8;
+}
+
+/* ── Demo Banner ── */
+.demo-banner {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-sm);
+    padding: 14px 18px;
+    background: linear-gradient(135deg, rgba(155, 135, 245, 0.12), rgba(103, 232, 197, 0.08));
+    border: 1px solid rgba(155, 135, 245, 0.35);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    color: var(--clr-primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all var(--transition-base);
+    margin-bottom: var(--sp-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.demo-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(155, 135, 245, 0.05), rgba(103, 232, 197, 0.05));
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.demo-banner:hover::before {
+    opacity: 1;
+}
+
+.demo-banner:hover {
+    border-color: rgba(155, 135, 245, 0.65);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(155, 135, 245, 0.2);
+}
+
+.demo-banner span:nth-child(2) {
+    flex: 1;
+}
+
+/* ── Auth Divider ── */
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-md);
+    margin-bottom: var(--sp-md);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--clr-border);
+}
+
+.auth-divider span {
+    font-size: 0.78rem;
+    color: var(--clr-text-muted);
+    white-space: nowrap;
+}
+
+/* ── Demo Mode Badge in Navbar ── */
+.demo-mode-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    background: linear-gradient(135deg, rgba(245, 198, 90, 0.2), rgba(240, 169, 167, 0.15));
+    border: 1px solid rgba(245, 198, 90, 0.35);
+    border-radius: var(--radius-full);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--clr-accent-warm);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}

@@ -1,0 +1,132 @@
+.tutorials-page {
+    padding: var(--sp-xl) 0 var(--sp-2xl);
+}
+
+.hero-banner {
+    position: relative;
+    height: 350px;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    margin-bottom: var(--sp-2xl);
+}
+
+.hero-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 60px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+}
+
+.hero-overlay h1 {
+    font-size: 3.5rem;
+    margin: 10px 0;
+}
+
+.tutorials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--sp-xl);
+    margin-bottom: var(--sp-2xl);
+}
+
+.tutorial-card {
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.tutorial-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--clr-primary);
+}
+
+.card-media {
+    height: 180px;
+    background: var(--clr-bg-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: var(--clr-primary);
+}
+
+.media-placeholder {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+}
+
+.card-content {
+    padding: 24px;
+}
+
+.card-cat {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--clr-primary);
+    font-weight: 700;
+}
+
+.card-content h3 {
+    margin: 10px 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.card-footer {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.duration {
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--clr-text-secondary);
+}
+
+.showcase-section {
+    padding: 60px;
+    text-align: center;
+    background: radial-gradient(circle at 10% 10%, rgba(212, 175, 55, 0.05) 0%, transparent 40%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.showcase-text {
+    max-width: 700px;
+}
+
+.showcase-text h2 {
+    font-size: 2.2rem;
+    margin: 15px 0;
+}
+
+@media (max-width: 768px) {
+    .hero-overlay {
+        padding: 0 24px;
+    }
+
+    .hero-overlay h1 {
+        font-size: 2.2rem;
+    }
+
+    .showcase-section {
+        padding: 30px;
+    }
+}

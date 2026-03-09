@@ -1,0 +1,431 @@
+.wardrobe-page {
+    padding: var(--sp-xl) 0 var(--sp-2xl);
+    min-height: calc(100vh - 64px);
+}
+
+.wardrobe-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--sp-lg);
+    margin-bottom: var(--sp-xl);
+    flex-wrap: wrap;
+}
+
+.wardrobe-title {
+    font-size: 2.2rem;
+    line-height: 1.2;
+    margin-bottom: var(--sp-sm);
+}
+
+.wardrobe-stats {
+    display: flex;
+    gap: var(--sp-sm);
+    flex-wrap: wrap;
+}
+
+/* Filters */
+.wardrobe-filters {
+    padding: var(--sp-md) var(--sp-lg);
+    margin-bottom: var(--sp-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-md);
+}
+
+.filter-search {
+    position: relative;
+}
+
+.filter-row {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-sm);
+    flex-wrap: wrap;
+}
+
+.filter-select {
+    flex: 1;
+    min-width: 140px;
+    max-width: 200px;
+}
+
+/* Empty State */
+.wardrobe-empty {
+    text-align: center;
+    padding: var(--sp-2xl) var(--sp-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-md);
+}
+
+.wardrobe-empty h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--clr-text-secondary);
+}
+
+/* Grid */
+.wardrobe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: var(--sp-lg);
+}
+
+/* Item Card */
+.wardrobe-item {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+    animation: fadeInUp 0.4s ease both;
+}
+
+.wardrobe-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(155, 135, 245, 0.3);
+    border-color: rgba(155, 135, 245, 0.3);
+}
+
+.wardrobe-item-img-wrap {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.wardrobe-item-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform var(--transition-slow);
+    padding: 10px;
+}
+
+.wardrobe-item:hover .wardrobe-item-img {
+    transform: scale(1.06);
+}
+
+.wardrobe-item-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(13, 15, 26, 0.65);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.wardrobe-item:hover .wardrobe-item-overlay {
+    opacity: 1;
+}
+
+.wardrobe-item-cat-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    background: rgba(13, 15, 26, 0.7);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    backdrop-filter: blur(8px);
+}
+
+.wardrobe-item-info {
+    padding: 12px 14px;
+}
+
+.wardrobe-item-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--clr-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+
+.item-meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.item-tag {
+    font-size: 0.72rem;
+    padding: 2px 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    color: var(--clr-text-secondary);
+}
+
+.tag-occasion {
+    background: rgba(155, 135, 245, 0.1);
+    color: #9b87f5;
+}
+
+.tag-material {
+    background: rgba(255, 107, 107, 0.1);
+    color: #ff6b6b;
+}
+
+.wardrobe-item-img.transparent-mode {
+    object-fit: contain;
+    mix-blend-mode: color-burn;
+    /* Fallback for white bg */
+    background: transparent;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 500;
+    padding: var(--sp-lg);
+}
+
+.modal-box {
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: var(--sp-xl);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--sp-xl);
+}
+
+.modal-title {
+    font-size: 1.3rem;
+}
+
+.modal-close {
+    padding: 6px 10px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: var(--sp-sm);
+    justify-content: flex-end;
+    margin-top: var(--sp-lg);
+    flex-wrap: wrap;
+}
+
+/* Upload Form */
+.upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-lg);
+}
+
+.drop-zone {
+    border: 2px dashed var(--clr-border);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-base), background var(--transition-base);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.drop-zone:not(.has-preview) {
+    padding: var(--sp-xl);
+}
+
+.drop-zone:hover {
+    border-color: var(--clr-primary);
+    background: var(--clr-primary-glow);
+}
+
+.drop-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-sm);
+    color: var(--clr-text-muted);
+    text-align: center;
+}
+
+.drop-hint p {
+    font-size: 0.9rem;
+    color: var(--clr-text-secondary);
+}
+
+.drop-hint span {
+    font-size: 0.78rem;
+}
+
+.drop-preview {
+    position: relative;
+}
+
+.drop-preview img {
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+.drop-preview-remove {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    cursor: pointer;
+}
+
+.upload-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-md);
+}
+
+.upload-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.upload-field-full {
+    grid-column: 1 / -1;
+}
+
+.color-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 0;
+}
+
+.color-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.color-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.color-dot:hover {
+    transform: scale(1.15);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.color-dot.active {
+    border-color: #fff;
+    transform: scale(1.15);
+    box-shadow: 0 0 15px var(--clr-primary);
+}
+
+.upload-progress-wrap {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-sm);
+}
+
+.upload-progress-bar {
+    height: 100%;
+    background: var(--grad-primary);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+/* Detail Modal */
+.detail-img {
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+}
+
+.detail-notes {
+    margin-top: var(--sp-md);
+    font-size: 0.88rem;
+    color: var(--clr-text-secondary);
+    padding: var(--sp-md);
+    background: var(--clr-bg-card);
+    border-radius: var(--radius-sm);
+    border: var(--glass-border);
+}
+
+@media (max-width: 640px) {
+    .upload-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wardrobe-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: var(--sp-md);
+    }
+
+    .filter-select {
+        max-width: 100%;
+    }
+}
+
+@keyframes pulseUpload {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(0.98);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.uploading-pulse {
+    animation: pulseUpload 1.5s infinite ease-in-out;
+    pointer-events: none;
+    filter: sepia(0.3) brightness(0.8);
+}

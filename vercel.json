@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/api/zhipu/:path*", "destination": "https://open.bigmodel.cn/:path*" },
+    { "source": "/api/kling/:path*", "destination": "https://api-beijing.klingai.com/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

@@ -1,0 +1,51 @@
+.app-loader-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-main);
+    z-index: 9999;
+}
+
+.spinner-sketch {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(var(--clr-primary-rgb), 0.2);
+    border-top-color: var(--clr-primary);
+    border-radius: 50%;
+    animation: sketch-spin 1s linear infinite;
+    /* Optional: give it a slightly wobbly shape for the sketch feel */
+    border-radius: 46% 54% 53% 47% / 54% 46% 54% 46%;
+}
+
+.app-loader-text {
+    margin-top: 1.5rem;
+    color: var(--text-color);
+    font-size: 1.1rem;
+    font-family: var(--font-hand);
+    letter-spacing: 1px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes sketch-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
